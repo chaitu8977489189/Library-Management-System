@@ -5,7 +5,7 @@ A web-based Library Management System built using **Python Flask, SQLite, HTML, 
 
 ### Dashboard
 
-![BookNest Dashboard](screenshots/dashboard.webp)
+![BookNest Dashboard](screenshots/dashboard.png)
 ## 🚀 Features
 
 - **Admin Authentication:** Secure login, logout, and password management.
