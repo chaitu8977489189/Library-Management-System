@@ -1,7 +1,11 @@
 # 📚 BookNest – Library Management System
 
 A web-based Library Management System built using **Python Flask, SQLite, HTML, CSS, and JavaScript**. BookNest helps administrators efficiently manage books, students, book issuing, returns, and library records through a simple web interface.
+## 📸 Application Preview
 
+### Dashboard
+
+![BookNest Dashboard](screenshots/dashboard.webp)
 ## 🚀 Features
 
 - **Admin Authentication:** Secure login, logout, and password management.
