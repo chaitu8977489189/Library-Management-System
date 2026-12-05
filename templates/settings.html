@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BookNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .settings-container {
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .settings-card h2 {
+            margin-bottom: 18px;
+            color: #333;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        .setting-value {
+            color: #666;
+            text-align: right;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #635bdb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .settings-note {
+            background: #f1f0ff;
+            color: #5148c7;
+            padding: 15px;
+            border-radius: 9px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .settings-card {
+                padding: 20px;
+            }
+
+            .setting-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .setting-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div style="
+                background: #e6f7ed;
+                color: #198754;
+                padding: 12px 18px;
+                border-radius: 8px;
+                margin: 15px 0;
+                font-weight: 600;
+            ">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Settings</h1>
+    <p>Library information and management settings.</p>
+
+    <div class="settings-container">
+
+        <div class="settings-card">
+            <h2>📚 Library Information</h2>
+
+            <div class="setting-row">
+                <span class="setting-label">Library Name</span>
+                <span class="setting-value">BookNest</span>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">System</span>
+                <span class="setting-value">Library Management System</span>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">Version</span>
+                <span class="setting-value">1.0</span>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <h2>👤 Admin Account</h2>
+
+            <div class="setting-row">
+                <span class="setting-label">Username</span>
+                <span class="setting-value">{{ session.get('admin', 'Admin') }}</span>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">Account Type</span>
+                <span class="setting-value">Administrator</span>
+            </div>
+            <div class="setting-row">
+    <span class="setting-label">Password</span>
+    <span class="setting-value">
+        <a href="{{ url_for('change_password') }}"
+           style="color:#635bdb; text-decoration:none;">
+            Change Password →
+        </a>
+    </span>
+</div>
+        </div>
+
+        <div class="settings-card">
+            <h2>📋 Library Rules</h2>
+
+            <div class="setting-row">
+                <span class="setting-label">Book Loan Period</span>
+                <span class="setting-value">14 Days</span>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">Late Return Fine</span>
+                <span class="setting-value">₹5 per day</span>
+            </div>
+
+            <div class="setting-row">
+                <span class="setting-label">Book Return</span>
+                <span class="setting-value">Return before due date</span>
+            </div>
+        </div>
+
+        
+<div class="settings-note">
+    <strong>Note:</strong> These settings display the current
+    library information and rules. The loan period and fine
+    are based on the existing application logic.
+</div>
+
+<!-- Database Backup -->
+<div class="settings-card">
+    <h2>💾 Database Backup</h2>
+
+    <p>Create a backup copy of your library database.</p>
+
+    <a href="{{ url_for('backup_database') }}"
+       style="
+           display: inline-block;
+           background: #635bdb;
+           color: white;
+           padding: 12px 20px;
+           border-radius: 8px;
+           text-decoration: none;
+           margin-top: 12px;
+       ">
+        Create Database Backup
+    </a>
+
+    <hr style="margin: 25px 0;">
+
+    <h2>♻️ Restore Database</h2>
+
+    <p>Select a previous backup file to restore your library database.</p>
+
+    {% if backup_files %}
+    <form action="{{ url_for('restore_database') }}"
+          method="POST"
+          onsubmit="return confirm('Are you sure? Current database will be replaced with the selected backup!');">
+
+        <select name="backup_file" required
+                style="width: 100%; padding: 12px; margin: 12px 0; border-radius: 8px;">
+
+            <option value="">-- Select Backup File --</option>
+
+            {% for file in backup_files %}
+                <option value="{{ file }}">{{ file }}</option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit"
+                style="background: #dc3545; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer;">
+            Restore Database
+        </button>
+
+    </form>
+    {% else %}
+        <p>No backup files available. Please create a backup first.</p>
+    {% endif %}
+</div>
+
+
+    </div>
+
+</div>
+<div style="
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+">
+    <h3>Database Backup</h3>
+
+    <p>Create a backup copy of your library database.</p>
+
+    <a href="{{ url_for('backup_database') }}"
+       style="
+           display: inline-block;
+           background: #635bdb;
+           color: white;
+           padding: 12px 20px;
+           border-radius: 8px;
+           text-decoration: none;
+           margin-top: 12px;
+       ">
+        Create Database Backup
+    </a>
+</div>
+
+</body>
+</html>

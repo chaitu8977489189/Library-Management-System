@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - BookNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .details-container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #635bdb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .details-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .details-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row strong {
+            color: #555;
+        }
+
+        .detail-value {
+            color: #222;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .available {
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .issued {
+            background: #fff0d9;
+            color: #b7791f;
+        }
+
+        .details-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            padding: 11px 22px;
+            background: #635bdb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .edit-btn:hover {
+            background: #5148c7;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 22px;
+            background: #f1f0ff;
+            color: #635bdb;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .details-container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+
+            .detail-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 7px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+
+            .details-actions {
+                flex-direction: column;
+            }
+
+            .details-actions a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="details-container">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="details-header">
+        <h1>📖 Book Details</h1>
+        <p>Complete information about this book.</p>
+    </div>
+
+    <div class="detail-row">
+        <strong>Book ID</strong>
+        <span class="detail-value">#{{ book.id }}</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Book Title</strong>
+        <span class="detail-value">{{ book.title }}</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Author</strong>
+        <span class="detail-value">{{ book.author }}</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Category</strong>
+        <span class="detail-value">{{ book.category }}</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Status</strong>
+
+        <span class="status {% if book.status == 'Available' %}available{% else %}issued{% endif %}">
+            {{ book.status }}
+        </span>
+    </div>
+
+    <div class="details-actions">
+
+        <a href="{{ url_for('edit_book', book_id=book.id) }}"
+           class="edit-btn">
+            ✏️ Edit Book
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

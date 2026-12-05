@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Books - BookNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .issue-container {
+            background: white;
+            padding: 28px;
+            margin-top: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #635bdb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .issue-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            margin: 22px 0 35px;
+        }
+
+        .issue-form select {
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            background: white;
+        }
+
+        .issue-form button {
+            padding: 13px 22px;
+            border-radius: 8px;
+            background: #635bdb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .issue-form button:hover {
+            background: #5148c7;
+        }
+
+        .issued-status {
+            background: #fff0d9;
+            color: #b7791f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .empty-message {
+            background: #f8f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            color: #635bdb;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 700px) {
+            .issue-form {
+                grid-template-columns: 1fr;
+            }
+
+            .issue-container {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-header">
+        <h1>Issue Books</h1>
+        <p>Assign available books to registered students.</p>
+    </div>
+
+    <div class="issue-container">
+
+        <h2 class="section-heading">📚 Issue a New Book</h2>
+
+        {% if books and students %}
+        <form class="issue-form"
+              action="{{ url_for('add_issue') }}"
+              method="POST">
+
+            <select name="book_id" required>
+                <option value="">Select a Book</option>
+
+                {% for book in books %}
+                <option value="{{ book.id }}">
+                    {{ book.title }} - {{ book.author }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="student_id" required>
+                <option value="">Select a Student</option>
+
+                {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">+ Issue Book</button>
+
+        </form>
+
+        {% elif not books %}
+        <p class="empty-message">
+            No available books. Add or return a book first.
+        </p>
+
+        {% else %}
+        <p class="empty-message">
+            No students registered. Add a student first.
+        </p>
+        {% endif %}
+
+        <h2 class="section-heading">📋 Issue History</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ISSUE ID</th>
+                        <th>BOOK TITLE</th>
+                        <th>STUDENT NAME</th>
+                        <th>ISSUE DATE</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>#{{ record.id }}</td>
+                        <td>{{ record.title }}</td>
+                        <td>{{ record.name }}</td>
+                        <td>{{ record.issue_date }}</td>
+                        <td>
+                            <span class="issued-status">
+                                {{ record.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No issue records available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

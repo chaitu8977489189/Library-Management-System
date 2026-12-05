@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">📚 BookNest</div>
+
+        <p class="menu-title">MAIN MENU</p>
+        <a class="nav active" href="/">▦ Dashboard</a>
+        <a class="nav" href="#books-section">📖 Books</a>
+        <a class="nav" href="{{ url_for('students') }}">👨‍🎓 Students</a>
+     <a class="nav" href="{{ url_for('issue_books') }}">↗ Issue Books</a>
+       <a class="nav" href="{{ url_for('return_books') }}">↙ Return Books</a>
+       <a class="nav" href="{{ url_for('profile') }}">👤 Admin Profile</a>
+       <a class="nav" href="{{ url_for('logout') }}">🚪 Logout</a>
+       
+
+        <div class="sidebar-bottom">
+            <p class="menu-title">SYSTEM</p>
+            <a class="nav" href="{{ url_for('settings') }}">⚙️ Settings</a>
+            <a class="nav" href="{{ url_for('reports') }}">📊 Reports & Analytics</a>
+            <div class="admin">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Library Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your library overview.</p>
+            </div>
+            <div class="top-right">
+                <span class="today">📅 Library Overview</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h1>Welcome to BookNest! 👋</h1>
+                <p>Manage your books, students and library activities in one place.</p>
+            </div>
+            <span class="book-icon">📚</span>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">📚</div>
+                <p>Total Books</p>
+                <h2>{{ total_books }}</h2>
+                <small>Books in collection</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🎓</div>
+                <p>Total Students</p>
+                <h2>{{ total_students }}</h2>
+                <small>Registered members</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📤</div>
+                <p>Issued Books</p>
+                <h2>{{ issued_books }}</h2>
+                <small>Currently borrowed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <p>Available Books</p>
+                <h2>{{ available_books }}</h2>
+                <small>Ready to issue</small>
+            </div>
+
+        </section>
+
+        <section class="content-card" id="books-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Books</h2>
+                    <p>Overview of books in your library</p>
+                </div>
+
+                <a href="{{ url_for('add_book') }}" class="add-btn">
+                    + Add New Book
+                </a>
+            </div>
+
+           
+<div class="search-box">
+
+ 
+
+    <input type="text" id="searchInput"
+           placeholder="Search books or authors..."
+           onkeyup="filterBooks()">
+
+    <select id="statusFilter" onchange="filterBooks()">
+        <option value="all">All Books</option>
+        <option value="available">Available Books</option>
+        <option value="issued">Issued Books</option>
+    </select>
+</div>
+
+            <div class="table-wrapper">
+                <table id="booksTable">
+
+                    <thead>
+                        <tr>
+                            <th>BOOK ID</th>
+                            <th>BOOK TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>CATEGORY</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for book in books %}
+                        <tr>
+                            <td>#{{ book.id }}</td>
+                           <td>
+    <strong>
+        <a href="{{ url_for('book_details', book_id=book.id) }}"
+           style="color: #333; text-decoration: none;">
+            {{ book.title }}
+        </a>
+    </strong>
+</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.category }}</td>
+
+                            <td>
+                                <span class="status {{ book.status|lower }}">
+                                    {{ book.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                               <a class="action-edit"
+   href="{{ url_for('edit_book', book_id=book.id) }}">
+    Edit
+</a>
+                                <form action="{{ url_for('delete_book', book_id=book.id) }}"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Are you sure you want to delete this book?');">
+                                   <button type="submit" class="action-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 BookNest Library Management System
+        </footer>
+
+    </main>
+</div>
+
+<script>
+
+// Automatically load book categories
+function loadCategories() {
+
+    let rows = document.querySelectorAll("#booksTable tbody tr");
+    let categoryFilter = document.getElementById("categoryFilter");
+
+    let categories = new Set();
+
+    rows.forEach(row => {
+        if (row.cells.length >= 6) {
+            let category = row.cells[3].innerText.trim();
+
+            if (category) {
+                categories.add(category);
+            }
+        }
+    });
+
+    [...categories].sort().forEach(category => {
+        let option = document.createElement("option");
+        option.value = category.toLowerCase();
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+    });
+}
+
+
+// Search and filter books
+function filterBooks() {
+
+    let input = document.getElementById("searchInput").value.toLowerCase().trim();
+    let status = document.getElementById("statusFilter").value;
+    let category = document.getElementById("categoryFilter").value;
+
+    let rows = document.querySelectorAll("#booksTable tbody tr");
+
+    rows.forEach(row => {
+
+        if (row.cells.length < 6) return;
+
+        let title = row.cells[1].innerText.toLowerCase();
+        let author = row.cells[2].innerText.toLowerCase();
+        let bookCategory = row.cells[3].innerText.trim().toLowerCase();
+        let bookStatus = row.cells[4].innerText.trim().toLowerCase();
+
+        let matchesSearch = title.includes(input) || author.includes(input);
+        let matchesStatus = status === "all" || bookStatus === status;
+        let matchesCategory = category === "all" || bookCategory === category;
+
+        row.style.display =
+            matchesSearch && matchesStatus && matchesCategory ? "" : "none";
+    });
+}
+
+// Load categories when page opens
+loadCategories();
+
+</script>
+
+</body>
+</html>

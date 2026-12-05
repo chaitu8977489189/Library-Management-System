@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student - BookNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+            background: #f5f6fa;
+        }
+
+        .page-header {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h2 {
+            color: #252943;
+            font-size: 24px;
+        }
+
+        .page-header p {
+            color: #85899b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #635bdb;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #eeeef4;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #eeeef4;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .form-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .form-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: #eeeaff;
+            border-radius: 12px;
+            font-size: 27px;
+        }
+
+        .form-heading h3 {
+            color: #252943;
+            font-size: 19px;
+        }
+
+        .form-heading p {
+            color: #85899b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #353950;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e1e3ed;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #353950;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .field input:focus {
+            border-color: #635bdb;
+            box-shadow: 0 0 0 3px rgba(99,91,219,0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid #eeeef4;
+        }
+
+        .save-btn {
+            background: #635bdb;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #5047c2;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            padding: 13px 24px;
+            background: #f0f0f5;
+            color: #555b70;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cancel-btn:hover {
+            background: #e5e5ed;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .cancel-btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-header">
+        <div>
+            <h2>Edit Student</h2>
+            <p>BookNest / Student Management / Edit</p>
+        </div>
+
+        <a href="{{ url_for('students') }}" class="back-btn">
+            ← Students
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-heading">
+            <div class="form-icon">🎓</div>
+
+            <div>
+                <h3>Update Student Details</h3>
+                <p>Modify the registered student's information.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+
+            <div class="field">
+                <label>Student Name *</label>
+                <input type="text" name="name"
+                       value="{{ student.name }}"
+                       placeholder="Enter student name" required>
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" name="email"
+                       value="{{ student.email }}"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="field">
+                <label>Phone Number *</label>
+                <input type="text" name="phone"
+                       value="{{ student.phone }}"
+                       placeholder="Enter phone number" required>
+            </div>
+
+            <div class="field">
+                <label>Department *</label>
+                <input type="text" name="department"
+                       value="{{ student.department }}"
+                       placeholder="Enter department" required>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="save-btn">
+                    Update Student
+                </button>
+
+                <a href="{{ url_for('students') }}" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

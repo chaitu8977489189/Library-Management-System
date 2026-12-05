@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students Management - BookNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            background: #f5f6fa;
+        }
+
+        .page-container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 25px;
+            color: #252943;
+        }
+
+        .page-header p {
+            color: #85899b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            background: white;
+            color: #635bdb;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #eeeef4;
+        }
+
+        .student-container {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #eeeef4;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 19px;
+            color: #252943;
+        }
+
+        .section-title p {
+            font-size: 12px;
+            color: #85899b;
+            margin-top: 5px;
+        }
+
+        .student-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #eeeef4;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #353950;
+            margin-bottom: 8px;
+        }
+
+        .student-form input {
+            padding: 13px;
+            border: 1px solid #e1e3ed;
+            border-radius: 8px;
+            width: 100%;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .student-form input:focus {
+            border-color: #635bdb;
+            box-shadow: 0 0 0 3px rgba(99,91,219,0.1);
+        }
+
+        .student-form button {
+            background: #635bdb;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .student-form button:hover {
+            background: #5047c2;
+            transform: translateY(-2px);
+        }
+
+        .student-search {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e1e3ed;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .student-search:focus {
+            border-color: #635bdb;
+        }
+
+        .action-edit {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #e8eaff;
+            color: #5145cd;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            padding: 7px 13px;
+            background: #ffe8e8;
+            color: #dc3545;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #85899b;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .student-container {
+                padding: 17px;
+            }
+
+            .student-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>👨‍🎓 Students Management</h1>
+            <p>Manage your library members and student information.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="student-container">
+
+        <div class="section-title">
+            <h2>➕ Add New Student</h2>
+            <p>Enter the student details to register a new member.</p>
+        </div>
+
+        <form class="student-form"
+              action="{{ url_for('add_student') }}"
+              method="POST">
+
+            <div class="form-field">
+                <label>Student Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter student name" required>
+            </div>
+
+            <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-field">
+                <label>Phone Number</label>
+                <input type="text" name="phone"
+                       placeholder="Enter phone number" required>
+            </div>
+
+            <div class="form-field">
+                <label>Department</label>
+                <input type="text" name="department"
+                       placeholder="Example: ECE, CSE, EEE" required>
+            </div>
+
+            <button type="submit">+ Register Student</button>
+
+        </form>
+
+        <div class="section-title">
+            <h2>Registered Students</h2>
+            <p>View and manage all registered library students.</p>
+        </div>
+
+        <input
+            type="text"
+            id="studentSearch"
+            class="student-search"
+            placeholder="🔍 Search by name, email or department..."
+            onkeyup="searchStudents()">
+
+        <div class="table-wrapper">
+
+            <table id="studentsTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>STUDENT NAME</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>DEPARTMENT</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+                    <tr>
+                        <td>#{{ student.id }}</td>
+                        <td><strong>{{ student.name }}</strong></td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.department }}</td>
+
+                        <td>
+                            <a class="action-edit"
+                               href="{{ url_for('edit_student', student_id=student.id) }}">
+                                Edit
+                            </a>
+
+                            <form
+                                action="{{ url_for('delete_student', student_id=student.id) }}"
+                                method="POST"
+                                style="display:inline;"
+                                onsubmit="return confirm('Delete this student?');">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+                <tr id="noStudentResults" style="display:none;">
+    <td colspan="6" class="empty-message">
+        No matching students found.
+    </td>
+</tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 BookNest Library Management System
+    </footer>
+
+</div>
+
+<script>
+function searchStudents() {
+
+    let input = document.getElementById("studentSearch")
+        .value.toLowerCase().trim();
+
+    let rows = document.querySelectorAll(
+        "#studentsTable tbody tr"
+    );
+
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+
+        // Skip the empty-message row
+        if (row.cells.length < 6) return;
+
+        let name = row.cells[1].innerText.toLowerCase();
+        let email = row.cells[2].innerText.toLowerCase();
+        let phone = row.cells[3].innerText.toLowerCase();
+        let department = row.cells[4].innerText.toLowerCase();
+
+        let matches =
+            name.includes(input) ||
+            email.includes(input) ||
+            phone.includes(input) ||
+            department.includes(input);
+
+        row.style.display = matches ? "" : "none";
+
+        if (matches) {
+            visibleCount++;
+        }
+    });
+
+    let noResults = document.getElementById("noStudentResults");
+
+    if (noResults) {
+        noResults.style.display = visibleCount === 0 ? "" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

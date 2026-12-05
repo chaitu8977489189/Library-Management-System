@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Books - BookNest</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .return-container {
+            background: white;
+            padding: 28px;
+            margin-top: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #635bdb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .return-btn {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .return-btn:hover {
+            background: #146c43;
+        }
+
+        .issued-status {
+            background: #fff0d9;
+            color: #b7791f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .returned-status {
+            background: #d1fae5;
+            color: #047857;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .fine-amount {
+            font-weight: 600;
+            color: #dc3545;
+        }
+
+        .returned-text {
+            color: #198754;
+            font-weight: 600;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .return-container {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <div class="page-header">
+        <h1>Return Books</h1>
+        <p>Manage books currently borrowed by students.</p>
+    </div>
+
+    <div class="return-container">
+
+        <h2 class="section-heading">📚 Book Return History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ISSUE ID</th>
+                        <th>BOOK TITLE</th>
+                        <th>STUDENT NAME</th>
+                        <th>ISSUE DATE</th>
+                        <th>DUE DATE</th>
+                        <th>RETURN DATE</th>
+                        <th>STATUS</th>
+                        <th>FINE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>#{{ record.id }}</td>
+                        <td>{{ record.title }}</td>
+                        <td>{{ record.name }}</td>
+                        <td>{{ record.issue_date }}</td>
+                        <td>{{ record.due_date or 'N/A' }}</td>
+                        <td>{{ record.return_date or 'Not Returned' }}</td>
+
+                        <td>
+                            {% if record.status == 'Issued' %}
+                                <span class="issued-status">Issued</span>
+                            {% else %}
+                                <span class="returned-status">Returned</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="fine-amount">
+                            ₹{{ "%.2f"|format(record.fine_amount or 0) }}
+                        </td>
+
+                        <td>
+                            {% if record.status == 'Issued' %}
+                            <form action="{{ url_for('process_return', record_id=record.id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Confirm book return?');">
+
+                                <button type="submit" class="return-btn">
+                                    Return Book
+                                </button>
+                            </form>
+                            {% else %}
+                                <span class="returned-text">✓ Returned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="9">No book issue records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

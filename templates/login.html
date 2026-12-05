@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | BookNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #171c35, #635bdb);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-brand .logo {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .login-brand h1 {
+            color: #252943;
+            font-size: 27px;
+        }
+
+        .login-brand p {
+            color: #85899b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .login-container label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #353950;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e1e3ed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .login-container input:focus {
+            border-color: #635bdb;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #635bdb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #5047c2;
+            transform: translateY(-2px);
+        }
+
+        .login-error {
+            background: #ffe8e8;
+            color: #dc3545;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-brand">
+        <div class="logo">📚</div>
+        <h1>BookNest</h1>
+        <p>Library Management System</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <label>Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter your username"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="login-error">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <button type="submit" class="login-btn">
+            Sign In
+        </button>
+
+    </form>
+
+    <div class="login-footer">
+        © 2026 BookNest. All rights reserved.
+    </div>
+
+</div>
+
+</body>
+</html>
